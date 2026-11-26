@@ -1,6 +1,6 @@
 /**
- * XmrNest Swap page: any supported coin -> XMR, or XMR -> any supported coin.
- * Open to everyone; no wallet needed.
+ * XmrNest Swap page: any supported coin to any other supported coin (same-coin pairs are
+ * rejected). Open to everyone; no wallet needed.
  *
  * The browser never talks to a swap service directly: everything goes through /api/swap/* on
  * our server, which forwards to the swap gateway it is configured with (docs/swap-gateway-api.md).
@@ -176,12 +176,17 @@
         quote = null;
         if (side === 'from') {
             fromKey = key;
-            if (a.coin === 'XMR' && asset(toKey).coin === 'XMR') toKey = firstNonXmr('can_receive');
-            if (a.coin !== 'XMR' && asset(toKey).coin !== 'XMR') toKey = 'XMR';
+            // v2: any coin to any other coin — only the exact same coin is blocked (the
+            // gateway rejects USDT->USDT etc.). If the user picks the coin already on the
+            // other side, bounce the other side to a sensible different coin.
+            if (a.coin === asset(toKey).coin) {
+                toKey = (a.coin === 'XMR') ? firstOtherCoin('can_receive', a.coin) : 'XMR';
+            }
         } else {
             toKey = key;
-            if (a.coin === 'XMR' && asset(fromKey).coin === 'XMR') fromKey = firstNonXmr('can_send');
-            if (a.coin !== 'XMR' && asset(fromKey).coin !== 'XMR') fromKey = 'XMR';
+            if (a.coin === asset(fromKey).coin) {
+                fromKey = (a.coin === 'XMR') ? firstOtherCoin('can_send', a.coin) : 'BTC';
+            }
         }
         $('swapRecipientAddress').value = '';
         $('swapRefundAddress').value = '';
@@ -190,9 +195,9 @@
         scheduleQuote();
     }
 
-    function firstNonXmr(flag) {
-        var hit = cfg.assets.filter(function(a) { return a.coin !== 'XMR' && a[flag]; })[0];
-        return hit ? hit.key : 'BTC';
+    function firstOtherCoin(flag, notCoin) {
+        var hit = cfg.assets.filter(function(a) { return a.coin !== notCoin && a[flag]; })[0];
+        return hit ? hit.key : (flag === 'can_send' ? 'BTC' : 'XMR');
     }
 
     function flip() {

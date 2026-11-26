@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>XmrNest – Monero Web Wallet | Buy & Swap XMR</title>
+  <meta name="description" content="Free, open-source Monero web wallet. Create or restore an XMR wallet in your browser and buy Monero with BTC, ETH, USDT and more. No account needed.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#EE7230">
+  <link rel="canonical" href="https://xmrnest.org/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="XmrNest">
+  <meta property="og:title" content="XmrNest – Monero Web Wallet">
+  <meta property="og:description" content="Free, open-source Monero wallet in your browser. Buy XMR with BTC, ETH, USDT and more. No account needed.">
+  <meta property="og:url" content="https://xmrnest.org/">
+  <meta property="og:image" content="https://xmrnest.org/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="XmrNest – Monero Web Wallet">
+  <meta name="twitter:description" content="Free, open-source Monero wallet in your browser. Buy XMR with BTC, ETH, USDT and more.">
+  <meta name="twitter:image" content="https://xmrnest.org/og-image.png">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23EE7230'/%3E%3Cpath d='M15 42V21l17 15 17-15v21' stroke='white' stroke-width='6' fill='none' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://wallet.xmrnest.org">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://xmrnest.org/#org",
+        "name": "XmrNest",
+        "url": "https://xmrnest.org/",
+        "logo": "https://xmrnest.org/logo.png",
+        "sameAs": ["https://github.com/xmrnestorg/Xmrnest-monero-web-wallet"]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://xmrnest.org/#website",
+        "url": "https://xmrnest.org/",
+        "name": "XmrNest",
+        "publisher": { "@id": "https://xmrnest.org/#org" }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "XmrNest Monero Web Wallet",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Any (web browser)",
+        "url": "https://wallet.xmrnest.org/",
+        "description": "Free, open-source, non-custodial Monero (XMR) web wallet. Create or restore a wallet in your browser and swap BTC, ETH, USDT, USDC, DAI, BNB, SOL, ZEC and TRX to and from XMR.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "publisher": { "@id": "https://xmrnest.org/#org" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "Is XmrNest free?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. The wallet is free to use. Swaps have a 2% service fee, which is already included in the quote you see." } },
+          { "@type": "Question", "name": "Can XmrNest access my Monero?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. Your seed phrase and private keys are created in your browser and never sent to our servers. We can't see, move or freeze your funds." } },
+          { "@type": "Question", "name": "How do I buy Monero with Bitcoin?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Open the swap page, pick BTC (or ETH, USDT, USDC, SOL and others), paste your XMR address and send the deposit. The XMR usually arrives in 10 to 20 minutes." } },
+          { "@type": "Question", "name": "What is the minimum swap?",
+            "acceptedAnswer": { "@type": "Answer", "text": "About $40. If a swap can't be completed, your coins are sent back to the refund address you entered." } },
+          { "@type": "Question", "name": "Can I restore my existing Monero wallet?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Use your 25-word or 13-word seed phrase, or your private view and spend keys." } },
+          { "@type": "Question", "name": "What is the safest way to use XmrNest?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Clone the code from our GitHub repository and run it on your own computer. That way you don't have to trust any website, including ours." } }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root{
+      --orange:#EE7230; --orange-dark:#D9601F; --orange-soft:#FDF1E9;
+      --ink:#121417; --muted:#5B6270; --faint:#8A909C; --line:#E8E9EC; --soft:#F6F7F9;
+      --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:var(--font);color:var(--ink);background:#fff;line-height:1.6;-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+    .wrap{width:min(1120px,92%);margin-inline:auto}
+    .skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:8px 14px;border-radius:8px;z-index:100}
+    .skip:focus{left:8px}
+    :focus-visible{outline:2px solid var(--orange);outline-offset:3px;border-radius:6px}
+
+    .bg-logo{position:fixed;top:50%;left:50%;width:min(860px,130vw);height:auto;transform:translate(-50%,-50%);opacity:.05;pointer-events:none;user-select:none;z-index:-1}
+
+    header{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:20}
+    .nav{display:flex;align-items:center;gap:36px;height:68px}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.25rem;letter-spacing:-.02em}
+    .brand b{color:var(--orange)}
+    .nav ul{display:flex;gap:26px;list-style:none;font-size:.95rem;color:var(--muted);font-weight:500}
+    .nav ul a:hover{color:var(--ink)}
+    .nav-actions{margin-left:auto;display:flex;gap:10px}
+
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:.98rem;border-radius:12px;padding:13px 22px;border:1.5px solid transparent;transition:background .15s,border-color .15s}
+    .btn-primary{background:var(--orange);color:#fff}
+    .btn-primary:hover{background:var(--orange-dark)}
+    .btn-line{border-color:var(--line);background:#fff}
+    .btn-line:hover{border-color:var(--ink)}
+    .btn-sm{padding:9px 16px;font-size:.9rem;border-radius:10px}
+
+    .hero{padding:96px 0 104px}
+    h1{font-size:clamp(2.3rem,5vw,3.9rem);line-height:1.04;letter-spacing:-.045em;font-weight:800;max-width:820px}
+    .lead{color:var(--muted);font-size:1.15rem;margin:20px 0 32px;max-width:560px}
+    .actions{display:flex;gap:12px;flex-wrap:wrap}
+    .note{font-size:.88rem;color:var(--faint);margin-top:18px}
+    .note code{font-family:var(--mono);color:var(--ink);font-size:.85rem}
+
+    section{padding:80px 0;border-top:1px solid var(--line)}
+    h2.title{font-size:clamp(1.7rem,3vw,2.3rem);letter-spacing:-.03em;line-height:1.15;margin-bottom:12px}
+    .intro{color:var(--muted);max-width:600px;font-size:1.05rem}
+
+    .two{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:40px}
+    .card{border:1px solid var(--line);border-radius:20px;padding:32px;display:flex;flex-direction:column}
+    .card .ico{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--orange-soft);color:var(--orange);margin-bottom:22px}
+    .card .ico.gray{background:var(--soft);color:var(--ink)}
+    .card h3{font-size:1.4rem;letter-spacing:-.02em;margin-bottom:8px}
+    .card p{color:var(--muted);flex:1;margin-bottom:26px}
+
+    .swap-section{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+    .coins{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 30px}
+    .coins li{list-style:none;border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:.92rem}
+    .coins li b{margin-right:6px}
+    .coins li span{color:var(--faint)}
+    .facts{border-top:1px solid var(--line)}
+    .facts div{display:grid;grid-template-columns:140px 1fr;padding:14px 0;border-bottom:1px solid var(--line)}
+    .facts dt{color:var(--muted)}
+    .facts dd{font-weight:600}
+
+    .spec{margin-top:36px;border-top:1px solid var(--line)}
+    .spec div{display:grid;grid-template-columns:220px 1fr;gap:24px;padding:20px 0;border-bottom:1px solid var(--line)}
+    .spec dt{font-weight:700}
+    .spec dd{color:var(--muted)}
+
+    .self{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+    .self p{color:var(--muted);margin-bottom:24px}
+    pre{background:var(--ink);color:#E6E8EC;border-radius:16px;padding:24px;overflow-x:auto;font-family:var(--mono);font-size:.88rem;line-height:1.85}
+    pre .c{color:#7B828E}
+    .warn{margin-top:40px;padding:20px 24px;border-left:3px solid var(--orange);background:var(--orange-soft);border-radius:0 12px 12px 0;color:var(--muted);font-size:.97rem}
+    .warn strong{color:var(--ink)}
+
+    .faq{max-width:780px;margin-top:32px;border-top:1px solid var(--line)}
+    details{border-bottom:1px solid var(--line);padding:20px 0}
+    summary{cursor:pointer;font-weight:700;font-size:1.05rem;list-style:none;display:flex;justify-content:space-between;gap:16px}
+    summary::-webkit-details-marker{display:none}
+    summary::after{content:"+";color:var(--faint);font-weight:400;font-size:1.3rem;line-height:1}
+    details[open] summary::after{content:"–"}
+    details p{color:var(--muted);margin-top:10px;max-width:680px}
+
+    footer{border-top:1px solid var(--line);padding:36px 0;font-size:.92rem;color:var(--muted)}
+    .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+    .foot ul{display:flex;gap:22px;list-style:none}
+    .foot a:hover{color:var(--ink)}
+
+    @media (max-width:920px){
+      .nav ul{display:none}
+      .two,.swap-section,.self{grid-template-columns:1fr;gap:40px}
+      .hero{padding:56px 0 64px}
+      .spec div,.facts div{grid-template-columns:1fr;gap:4px}
+    }
+    @media (max-width:520px){
+      .nav-actions .btn-line{display:none}
+      .actions .btn{width:100%}
+      section{padding:60px 0}
+    }
+    @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+  <svg class="bg-logo" viewBox="0 0 3756.09 3756.49" aria-hidden="true" focusable="false">
+    <g transform="translate(-371.96 -371.75)">
+      <path fill="#F26822" d="M2250,371.75c-1036.89,0-1879.12,842.06-1877.8,1878,0.26,207.26,33.31,406.63,95.34,593.12h561.88V1263L2250,2483.57,3470.52,1263v1579.9h562c62.12-186.48,95-385.850,95.37-593.12C4129.66,1212.76,3287,372,2250,372Z"/>
+      <path fill="#4D4D4D" d="M1969.3,2764.170l-532.67-532.7v994.14H1029.38l-384.29.07c329.630,540.8,925.350,902.56,1604.910,902.56S3525.31,3766.4,3855,3225.6H3063.25V2231.47l-532.7,532.7-280.61,280.61-280.62-280.61h0Z"/>
+    </g>
+  </svg>
+
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header>
+    <nav class="wrap nav" aria-label="Main">
+      <a href="/" class="brand" aria-label="XmrNest home">
+        <svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#EE7230"/><path d="M15 42V21l17 15 17-15v21" stroke="#fff" stroke-width="6" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg>
+        <span><b>Xmr</b>Nest</span>
+      </a>
+      <ul>
+        <li><a href="#swap">Buy XMR</a></li>
+        <li><a href="#privacy">Security</a></li>
+        <li><a href="#self-host">Self-host</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a class="btn btn-line btn-sm" data-wallet="/swap" href="https://wallet.xmrnest.org/swap">Buy Monero</a>
+        <a class="btn btn-primary btn-sm" data-wallet="/" href="https://wallet.xmrnest.org/">Open wallet</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <div class="wrap hero">
+      <h1>The open-source Monero web wallet</h1>
+      <p class="lead">Create or restore an XMR wallet right in your browser. No downloads, no sign-up. Need Monero? Swap Bitcoin, Ethereum, USDT and more straight into your wallet.</p>
+      <div class="actions">
+        <a class="btn btn-primary" data-wallet="/" href="https://wallet.xmrnest.org/">Open wallet →</a>
+        <a class="btn btn-line" data-wallet="/swap" href="https://wallet.xmrnest.org/swap">Buy Monero</a>
+      </div>
+      <p class="note">Always check the address : <code>wallet.xmrnest.org</code>.</p>
+    </div>
+
+    <!-- Create / restore -->
+    <section aria-labelledby="start-title">
+      <div class="wrap">
+        <h2 class="title" id="start-title">Create or restore a Monero wallet</h2>
+        <p class="intro">Takes less than a minute. Your seed phrase is generated on your device, not on our servers.</p>
+        <div class="two">
+          <article class="card">
+            <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></div>
+            <h3>New wallet</h3>
+            <p>You'll get a 25-word seed phrase. Write it down and keep it offline. Anyone who has those words can spend your XMR, and without them a lost wallet can't be recovered.</p>
+            <a class="btn btn-primary" data-wallet="/create" href="https://wallet.xmrnest.org/create">Create wallet</a>
+          </article>
+          <article class="card">
+            <div class="ico gray"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h12v4"/><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M16 13.5h2"/></svg></div>
+            <h3>Existing wallet</h3>
+            <p>Already have Monero somewhere else? Restore it with your 25-word or 13-word seed, or with your private view and spend keys.</p>
+            <a class="btn btn-line" data-wallet="/restore" href="https://wallet.xmrnest.org/restore">Restore wallet</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Swap -->
+    <section id="swap" aria-labelledby="swap-title">
+      <div class="wrap swap-section">
+        <div>
+          <h2 class="title" id="swap-title">Buy Monero with BTC, ETH, USDT and more</h2>
+          <p class="intro">Swap crypto for XMR without an account or KYC. You can swap XMR back out the same way.</p>
+          <ul class="coins" aria-label="Supported coins">
+            <li><b>BTC</b><span>Bitcoin</span></li>
+            <li><b>ETH</b><span>Ethereum</span></li>
+            <li><b>USDT</b><span>Tether</span></li>
+            <li><b>USDC</b><span>USD Coin</span></li>
+            <li><b>DAI</b><span>Dai</span></li>
+            <li><b>BNB</b><span>BNB</span></li>
+            <li><b>SOL</b><span>Solana</span></li>
+            <li><b>ZEC</b><span>Zcash</span></li>
+            <li><b>TRX</b><span>Tron</span></li>
+          </ul>
+          <a class="btn btn-primary" data-wallet="/swap" href="https://wallet.xmrnest.org/swap">Start a swap →</a>
+        </div>
+        <dl class="facts">
+          <div><dt>Fee</dt><dd>2%, included in the quote</dd></div>
+          <div><dt>Speed</dt><dd>Usually 10–20 minutes</dd></div>
+          <div><dt>Minimum</dt><dd>About $40</dd></div>
+          <div><dt>Direction</dt><dd>Into XMR or out of XMR</dd></div>
+          <div><dt>Refunds</dt><dd>Failed swaps are returned to your refund address</dd></div>
+          <div><dt>Provider</dt><dd>XmrNest Swap. Your wallet keys are never involved.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Privacy -->
+    <section id="privacy" aria-labelledby="privacy-title">
+      <div class="wrap">
+        <h2 class="title" id="privacy-title">Non-custodial: your keys never leave your device</h2>
+        <p class="intro">We can't see your balance, move your funds or freeze your wallet.</p>
+        <dl class="spec">
+          <div><dt>Keys</dt><dd>Your seed and private keys are created and stored in your browser. They are never uploaded.</dd></div>
+          <div><dt>No account</dt><dd>No email, no password, no KYC.</dd></div>
+          <div><dt>No tracking</dt><dd>No cookies, no analytics, no third-party scripts.</dd></div>
+          <div><dt>On-chain privacy</dt><dd>Regular Monero transactions. Sender, receiver and amount stay hidden.</dd></div>
+          <div><dt>Open source</dt><dd>All the code is public on GitHub, so you can check it, build it and run it yourself.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Self-host -->
+    <section id="self-host" aria-labelledby="self-title">
+      <div class="wrap">
+        <div class="self">
+          <div>
+            <h2 class="title" id="self-title">Run the wallet locally</h2>
+            <p>Don't want to trust any website, including this one? Clone the repo and run XmrNest on your own computer. It's the same wallet as the hosted version.</p>
+            <a class="btn btn-line" href="https://github.com/xmrnestorg/Xmrnest-monero-web-wallet" rel="noopener" target="_blank">View on GitHub</a>
+          </div>
+<pre aria-label="Install commands"><code><span class="c"># clone the repo</span>
+git clone https://github.com/xmrnestorg/Xmrnest-monero-web-wallet
+cd Xmrnest-monero-web-wallet
+
+<span class="c"># install and run</span>
+npm install
+npm run start
+
+<span class="c"># open http://localhost:5173</span></code></pre>
+        </div>
+        <p class="warn"><strong>Beware of fake copies.</strong> Scammers clone open-source wallets to steal seed phrases. Only use wallet.xmrnest.org or code from our official GitHub repo.</p>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" aria-labelledby="faq-title">
+      <div class="wrap">
+        <h2 class="title" id="faq-title">Frequently asked questions</h2>
+        <div class="faq">
+          <details>
+            <summary>Is XmrNest free?</summary>
+            <p>Yes. The wallet is free to use. Swaps have a 2% service fee, which is already included in the quote you see.</p>
+          </details>
+          <details>
+            <summary>Can XmrNest access my Monero?</summary>
+            <p>No. Your seed phrase and private keys are created in your browser and never sent to our servers. We can't see, move or freeze your funds.</p>
+          </details>
+          <details>
+            <summary>How do I buy Monero with Bitcoin?</summary>
+            <p>Open the swap page, pick BTC (or ETH, USDT, USDC, SOL and others), paste your XMR address and send the deposit. The XMR usually arrives in 10 to 20 minutes.</p>
+          </details>
+          <details>
+            <summary>What is the minimum swap?</summary>
+            <p>About $40. If a swap can't be completed, your coins are sent back to the refund address you entered.</p>
+          </details>
+          <details>
+            <summary>Can I restore my existing Monero wallet?</summary>
+            <p>Yes. Use your 25-word or 13-word seed phrase, or your private view and spend keys.</p>
+          </details>
+          <details>
+            <summary>What is the safest way to use XmrNest?</summary>
+            <p>Clone the code from our GitHub repository and run it on your own computer. That way you don't have to trust any website, including ours.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <span>© <span id="y">2026</span> XmrNest · Open-source Monero web wallet</span>
+      <ul>
+        <li><a data-wallet="/swap" href="https://wallet.xmrnest.org/swap">Buy Monero</a></li>
+        <li><a href="#self-host">Self-host</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="https://github.com/xmrnestorg/Xmrnest-monero-web-wallet" rel="noopener" target="_blank">GitHub</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    var OFFICIAL_DOMAIN  = "xmrnest.org";
+    var WALLET_SUBDOMAIN = "wallet";
+    var LOCAL_WALLET_URL = "http://localhost:5173";
+
+    var h = location.hostname;
+    var isLocal = location.protocol === "file:" || h === "localhost" || h === "127.0.0.1" || h.endsWith(".local");
+    var base = isLocal ? LOCAL_WALLET_URL : "https://" + WALLET_SUBDOMAIN + "." + OFFICIAL_DOMAIN;
+
+    document.querySelectorAll("[data-wallet]").forEach(function (a) {
+      a.href = base + a.getAttribute("data-wallet");
+      a.rel = "noreferrer";
+    });
+
+    document.getElementById("y").textContent = new Date().getFullYear();
+  })();
+  </script>
+</body>
+</html>
