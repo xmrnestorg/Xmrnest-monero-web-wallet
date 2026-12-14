@@ -316,7 +316,9 @@
         // The catalog minimum is only a hint; a quote that succeeded below it proves it is not binding.
         $('swapPayMin').textContent = (res.min_deposit_usd && Number(res.from_usd) >= res.min_deposit_usd) ? 'Minimum ≈ ' + fmtUsd(res.min_deposit_usd) : '';
         var feeTxt = '';
-        if (typeof res.fee_fraction === 'number' && res.fee_fraction > 0) feeTxt = (res.fee_fraction * 100).toFixed(res.fee_fraction * 100 % 1 ? 1 : 0) + '% service fee';
+        // The gateway sends fee_fraction as a PERCENT of the total all-in fee (2 = 2%,
+        // 0.5 = 0.5%): provider's cut included, nothing else stacked.
+        if (typeof res.fee_fraction === 'number' && res.fee_fraction > 0) feeTxt = Number(res.fee_fraction.toFixed(2)) + '% service fee';
         if (res.integrator_fee && res.integrator_fee.percent) feeTxt += (feeTxt ? ' + ' : '') + res.integrator_fee.percent + '% XmrNest fee';
         var rate = '';
         var fromN = parseFloat(res.from_amount_human), toN = parseFloat(res.to_amount_human);
